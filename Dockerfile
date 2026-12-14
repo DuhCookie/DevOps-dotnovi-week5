@@ -5,7 +5,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Maak een eenvoudige webpagina
-RUN echo '<html><head><title>dotNOVI</title></head><body><h1>Hallo vanuit dotNOVI!</h1><p>Mijn Docker-container draait succesvol in Azure Container Apps.</p></body></html>' > index.html
+RUN echo '<html><head><title>snotNOVI</title></head><body><h1>Hallo vanuit snotNOVI!</h1><p>Mijn Docker-container draait succesvol in Azure Container Apps. WE DID ITTTTTTTTT!</p></body></html>' > index.html
 
 # Documenteer dat de applicatie poort 3000 gebruikt
 EXPOSE 3000
