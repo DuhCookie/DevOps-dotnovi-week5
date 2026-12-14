@@ -1,7 +1,9 @@
 name: Docker
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   id-token: write
@@ -35,3 +37,11 @@ jobs:
       # Stap 5: Publiceer de Docker-image
       - name: Push Docker image
         run: docker push opdracht5novi.azurecr.io/dotnovi:v1
+
+      # Stap 6: Deploy naar Azure Container Apps
+      - name: Deploy to Azure Container Apps
+        run: |
+         az containerapp update \
+           --name ca-dotnovi-lab \
+           --resource-group rg-bela-talentship-devops-2026-student004-naomi \
+           --image opdracht5novi.azurecr.io/dotnovi:v2
