@@ -1,10 +1,14 @@
-FROM ubuntu:latest
+# Gebruik een lichte Python-basisimage
+FROM python:3.12-slim
 
-LABEL authors="eijkn02"
-LABEL maintainer="NOVI"
-LABEL description="Mijn eerste dotNOVI Docker image"
+# Stel de werkdirectory in
+WORKDIR /app
 
-# Voer een commando uit wanneer de container start
-CMD ["echo", "Hallo vanuit dotNOVI Docker!"]
+# Maak een eenvoudige webpagina
+RUN echo '<html><head><title>dotNOVI</title></head><body><h1>Hallo vanuit dotNOVI!</h1><p>Mijn Docker-container draait succesvol in Azure Container Apps.</p></body></html>' > index.html
 
-ENTRYPOINT ["top", "-b"]
+# Documenteer dat de applicatie poort 3000 gebruikt
+EXPOSE 3000
+
+# Start een webserver op poort 3000
+CMD ["python", "-m", "http.server", "3000", "--bind", "0.0.0.0"]
