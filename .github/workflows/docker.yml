@@ -30,7 +30,7 @@ jobs:
 
       # Stap 4: Bouw de Docker-image
       - name: Build Docker image
-        run: docker build -t Opdracht5NOVI.azurecr.io/dotnovi:v1
+        run: docker build -t Opdracht5NOVI.azurecr.io/dotnovi:v1 .
 
       # Stap 5: Publiceer de Docker-image
       - name: Push Docker image
