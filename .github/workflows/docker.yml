@@ -1,0 +1,37 @@
+name: Docker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  create_docker_image:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Stap 1: Haal de broncode op
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Stap 2: Login bij Azure via OIDC
+      - name: Login to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # Stap 3: Login bij Azure Container Registry
+      - name: Login to ACR
+        run: az acr login --name Opdracht5NOVI
+
+      # Stap 4: Bouw de Docker-image
+      - name: Build Docker image
+        run: docker build -t Opdracht5NOVI.azurecr.io/dotnovi:v1
+
+      # Stap 5: Publiceer de Docker-image
+      - name: Push Docker image
+        run: docker push Opdracht5NOVI.azurecr.io/dotnovi:v1
